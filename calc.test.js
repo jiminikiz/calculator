@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { initial, press } from './calc.js';
+import { initial, press, recallExpr } from './calc.js';
 
 const run = (keys, s = initial()) => keys.reduce(press, s);
 
@@ -80,4 +80,13 @@ test('typing after an error clears it', () => {
   const s = run([...'1/0=', '5']);
   assert.equal(s.error, false);
   assert.equal(s.entry, '5');
+});
+
+test('a history expression loads back for editing', () => {
+  const done = run([...'-5*-3+200*5%=']);
+  const s = recallExpr(done, done.history[0].expr);
+  assert.deepEqual(s.tokens, ['-5', '*', '-3', '+', '200', '*']);
+  assert.equal(s.entry, '5%');
+  assert.equal(s.evaluated, false);
+  assert.equal(run(['back', 'back', '2', '='], s).entry, '415');
 });

@@ -141,6 +141,14 @@ function back(s) {
   return s;
 }
 
+/** Loads a history expression (as `exprText` wrote it) back for editing. */
+export function recallExpr(s, expr) {
+  const fromSymbol = Object.fromEntries(Object.entries(OPS).map(([k, v]) => [v, k]));
+  const parts = expr.split(' ').map((p) => fromSymbol[p] ?? p);
+  const entry = parts.pop();
+  return { ...s, tokens: parts, entry, evaluated: false, error: false };
+}
+
 /** Loads a history result as the current entry, as if just evaluated. */
 export function recall(s, value) {
   return { ...s, tokens: [], entry: value, evaluated: true, error: false };

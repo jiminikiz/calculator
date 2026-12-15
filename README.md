@@ -10,9 +10,8 @@ calculator and GNOME Calculator.
 - `+ − × ÷` and `%`, with normal operator precedence
 - `±` flips the sign of the current number
 - The result of `=` becomes the next input, like a physical calculator
-- History, kept between launches; click an entry to reuse its result
-- Installed, it holds its window at one of three sizes, picked with S/M/L in
-  the corner: 640×360, 960×540 (default) or 1280×720. The pick is remembered.
+- History, kept between launches; click a result to reuse it, or click its
+  expression to load the whole expression for editing
 - ⧉ floats the calculator in an always-on-top window (Chromium browsers, in a
   tab only; for the installed app use your desktop's Always on Top)
 - Works offline once installed
@@ -55,7 +54,7 @@ pnpm test
 | File                    | Holds                                       |
 | ----------------------- | ------------------------------------------- |
 | `calc.js`               | The calculator's state machine (tested)     |
-| `app.js`                | DOM, keyboard, history, window size         |
+| `app.js`                | DOM, keyboard, history                      |
 | `pip.js`                | The always-on-top floating window           |
 | `sw.js`                 | Service worker for offline use              |
 | `scripts/make-icons.py` | Regenerates `icons/`                        |
