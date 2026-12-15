@@ -8,6 +8,7 @@ calculator and GNOME Calculator.
 ## Features
 
 - `+ − × ÷` and `%`, with normal operator precedence
+- `±` flips the sign of the current number
 - The result of `=` becomes the next input, like a physical calculator
 - History, kept between launches; click an entry to reuse its result
 - Installed, it holds its window at one of three sizes, picked with S/M/L in
@@ -31,6 +32,7 @@ second time it opens after a push.
 | `0`–`9`, `.`        | Enter a number         |
 | `+ - * /` (or `x`)  | Operator               |
 | `%`                 | Percent                |
+| `F9`                | Flip sign (±)          |
 | `Enter` or `=`      | Evaluate               |
 | `Backspace`         | Delete last character  |
 | `Esc`               | Clear                  |

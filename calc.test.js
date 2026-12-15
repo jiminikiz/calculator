@@ -63,3 +63,21 @@ test('operator after a lone minus replaces the operator', () => {
   assert.equal(s.lastExpr, '5 + 2');
   assert.equal(s.entry, '7');
 });
+
+test('± flips the sign of the entry', () => {
+  assert.equal(run(['5', 'neg']).entry, '-5');
+  assert.equal(run(['5', 'neg', 'neg']).entry, '5');
+  assert.equal(run([...'5*3', 'neg', '=']).entry, '-15');
+  assert.equal(run([...'5*', 'neg', '3', '=']).entry, '-15');
+});
+
+test('± on a result keeps it as the result', () => {
+  const s = run([...'2+3=', 'neg', '*', '2', '=']);
+  assert.equal(s.entry, '-10');
+});
+
+test('typing after an error clears it', () => {
+  const s = run([...'1/0=', '5']);
+  assert.equal(s.error, false);
+  assert.equal(s.entry, '5');
+});

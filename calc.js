@@ -52,7 +52,7 @@ export function exprText(tokens, entry = '') {
 }
 
 function startFresh(s) {
-  return { ...s, tokens: [], entry: '', evaluated: false };
+  return { ...s, tokens: [], entry: '', evaluated: false, error: false };
 }
 
 export function press(s, key) {
@@ -60,6 +60,7 @@ export function press(s, key) {
   if (isOp(key)) return operator(s, key);
   switch (key) {
     case '%': return percent(s);
+    case 'neg': return negate(s);
     case '=': return equals(s);
     case 'back': return back(s);
     case 'clear': return { ...startFresh(s), lastExpr: '' };
@@ -99,6 +100,13 @@ function percent(s) {
   const canPercent = s.entry !== '' && s.entry !== '-' && !s.entry.endsWith('%');
   if (!canPercent) return s;
   return { ...s, entry: s.entry + '%', evaluated: false };
+}
+
+/** Flips the sign of the current entry; on an empty entry, starts a negative number. */
+function negate(s) {
+  if (s.error) return s;
+  const entry = s.entry.startsWith('-') ? s.entry.slice(1) : '-' + s.entry;
+  return { ...s, entry };
 }
 
 function equals(s) {

@@ -91,7 +91,7 @@ function flash(key) {
 
 const KEYMAP = {
   Enter: '=', '=': '=', Backspace: 'back', Escape: 'clear', Delete: 'clear',
-  x: '*', X: '*', ',': '.',
+  x: '*', X: '*', ',': '.', F9: 'neg',
 };
 
 function onKey(e) {
@@ -102,7 +102,7 @@ function onKey(e) {
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const key = KEYMAP[e.key] ?? e.key;
-  const isCalcKey = /^[0-9.+\-*/%=]$/.test(key) || key === 'back' || key === 'clear';
+  const isCalcKey = /^[0-9.+\-*/%=]$/.test(key) || key === 'back' || key === 'clear' || key === 'neg';
   if (!isCalcKey) return;
   e.preventDefault();
   dispatch(key);
