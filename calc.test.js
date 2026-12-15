@@ -49,3 +49,17 @@ test('history newest first', () => {
   const s = run([...'1+1=', ...'*3=']);
   assert.deepEqual(s.history.map((h) => h.result), ['6', '2']);
 });
+
+test('minus after an operator makes the next number negative', () => {
+  assert.equal(run([...'-5*-3=']).entry, '15');
+  assert.equal(run([...'-6/-3=']).entry, '2');
+  assert.equal(run([...'2*-3=']).entry, '-6');
+  assert.equal(run([...'5--3=']).entry, '8');
+  assert.equal(run([...'5+-3=']).entry, '2');
+});
+
+test('operator after a lone minus replaces the operator', () => {
+  const s = run([...'5*-+2=']);
+  assert.equal(s.lastExpr, '5 + 2');
+  assert.equal(s.entry, '7');
+});

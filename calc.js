@@ -86,6 +86,7 @@ function operator(s, op) {
   if (isEmpty && s.tokens.length === 0) {
     return op === '-' ? { ...s, entry: '-' } : s;
   }
+  if (s.entry === '' && op === '-') return { ...s, entry: '-' };
   if (isEmpty) {
     const tokens = [...s.tokens.slice(0, -1), op];
     return { ...s, tokens, entry: '' };
